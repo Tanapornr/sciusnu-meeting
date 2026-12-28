@@ -9,10 +9,22 @@ function meetingRef(title) {
   return match ? { number: Number(match[1]), year: 2500 + Number(match[2]) } : { number: null, year: null };
 }
 let documents = [];
+let contentById = new Map();
+function excerpt(text, query) {
+  const plain = normalize(text);
+  const at = plain.indexOf(query);
+  if (at < 0) return "";
+  const start = Math.max(0, at - 75);
+  const end = Math.min(plain.length, at + query.length + 95);
+  const before = escapeHtml(plain.slice(start, at));
+  const match = escapeHtml(plain.slice(at, at + query.length));
+  const after = escapeHtml(plain.slice(at + query.length, end));
+  return `<p class="snippet">${start ? "…" : ""}${before}<mark>${match}</mark>${after}${end < plain.length ? "…" : ""}</p>`;
+}
 function render() {
   const query = normalize(els.query.value);
   const filtered = documents.filter(doc =>
-    (!query || normalize([doc.title, doc.committee, labels[doc.type], doc.year, doc.number].join(" ")).includes(query)) &&
+    (!query || doc.searchText.includes(query)) &&
     (!els.committee.value || doc.committee === els.committee.value) &&
     (!els.type.value || doc.type === els.type.value) &&
     (!els.year.value || String(doc.year) === els.year.value) &&
@@ -20,15 +32,23 @@ function render() {
   );
   filtered.sort((a,b) => (b.year || 0) - (a.year || 0) || (b.number || 0) - (a.number || 0) || a.committee.localeCompare(b.committee, "th") || a.title.localeCompare(b.title, "th"));
   els["result-count"].textContent = `พบ ${filtered.length} เอกสาร`;
-  els.status.textContent = filtered.length ? "" : "ไม่พบเอกสารที่ตรงกับตัวกรอง ลองเปลี่ยนคำค้นหรือกดล้างตัวกรอง";
-  els.results.innerHTML = filtered.map(doc => `<article class="card"><div class="card-top"><span class="badge ${doc.type}">${labels[doc.type]}</span></div><h3>${escapeHtml(doc.title)}</h3><div class="meta"><span>${escapeHtml(doc.committee)}</span>${doc.number ? `<span>· ครั้งที่ ${doc.number}</span>` : ""}${doc.year ? `<span>· พ.ศ. ${doc.year}</span>` : ""}</div><a class="card-link" href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด ${escapeHtml(doc.title)} ใน Google Drive">เปิดเอกสารต้นฉบับ ↗</a></article>`).join("");
+  els.status.textContent = filtered.length ? "" : "ไม่พบเอกสารที่ตรงกับคำค้นหรือตัวกรอง ลองใช้คำอื่นหรือกดล้างตัวกรอง";
+  els.results.innerHTML = filtered.map(doc => `<article class="card"><div class="card-top"><span class="badge ${doc.type}">${labels[doc.type]}</span></div><h3>${escapeHtml(doc.title)}</h3><div class="meta"><span>${escapeHtml(doc.committee)}</span>${doc.number ? `<span>· ครั้งที่ ${doc.number}</span>` : ""}${doc.year ? `<span>· พ.ศ. ${doc.year}</span>` : ""}${contentById.get(doc.id)?.status === "no_text" ? "<span>· ไฟล์สแกน: ค้นเนื้อหาไม่ได้</span>" : ""}</div>${query ? excerpt(contentById.get(doc.id)?.text || "", query) : ""}<a class="card-link" href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด ${escapeHtml(doc.title)} ใน Google Drive">เปิดเอกสารต้นฉบับ ↗</a></article>`).join("");
 }
 async function init() {
   try {
-    const response = await fetch("./documents.json");
-    if (!response.ok) throw new Error("โหลดข้อมูลไม่สำเร็จ");
-    const raw = await response.json();
-    documents = raw.map(doc => ({...doc, ...meetingRef(doc.title)}));
+    const [response, indexResponse] = await Promise.all([fetch("./documents.json"), fetch("./content-index.json")]);
+    if (!response.ok || !indexResponse.ok) throw new Error("โหลดข้อมูลไม่สำเร็จ");
+    const [raw, content] = await Promise.all([response.json(), indexResponse.json()]);
+    contentById = new Map(content.map(item => [item.id, item]));
+    documents = raw.map(doc => {
+      const ref = meetingRef(doc.title);
+      return {...doc, ...ref, searchText: normalize([doc.title, doc.committee, labels[doc.type], ref.year, ref.number, contentById.get(doc.id)?.text].join(" "))};
+    });
+    const searchable = content.filter(item => item.status === "indexed").length;
+    document.getElementById("coverage").textContent = searchable === documents.length
+      ? `ค้นข้อความภายในได้ครบ ${documents.length} ไฟล์ รวม PDF สแกนที่แปลงด้วย OCR`
+      : `ค้นข้อความภายในได้ ${searchable} จาก ${documents.length} ไฟล์ · ไฟล์ที่เหลือต้องผ่าน OCR ก่อน`;
     for (const committee of [...new Set(documents.map(doc => doc.committee))].sort((a,b) => a.localeCompare(b,"th"))) els.committee.add(new Option(committee, committee));
     for (const year of [...new Set(documents.map(doc => doc.year).filter(Boolean))].sort((a,b) => b-a)) els.year.add(new Option(`พ.ศ. ${year}`, String(year)));
     for (const number of [...new Set(documents.map(doc => doc.number).filter(Boolean))].sort((a,b) => a-b)) els.number.add(new Option(`ครั้งที่ ${number}`, String(number)));

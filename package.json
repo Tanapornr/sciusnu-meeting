@@ -1,0 +1,10 @@
+{
+  "name": "sciusnu-meeting",
+  "private": true,
+  "scripts": {
+    "refresh:ocr": "node scripts/refresh-ocr.cjs"
+  },
+  "devDependencies": {
+    "tesseract.js": "^7.0.0"
+  }
+}
