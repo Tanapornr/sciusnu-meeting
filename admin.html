@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123549">
+  <title>จัดการเอกสาร | SCiUS NU Meeting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./layout.css">
+</head>
+<body>
+  <header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="./"><span class="brand-mark">S</span><span><strong>SCiUS NU</strong><small>MEETING</small></span></a><a class="top-link" href="./">← กลับหน้าค้นหา</a></div></header>
+  <main class="wrap admin-layout">
+    <div class="admin-heading"><span class="overline">ADMIN PANEL</span><h1>อัปโหลดเอกสารการประชุม</h1><p>เลือกข้อมูลการประชุม ระบบจะตั้งชื่อรายการและไฟล์ให้อัตโนมัติ</p></div>
+    <div id="admin-setup" class="admin-setup" hidden>ยังไม่เปิดใช้การอัปโหลด กรุณาเชื่อม Vercel Blob และตั้งค่า ADMIN_PASSWORD ในโปรเจกต์ Vercel</div>
+    <form id="upload-form" class="admin-card">
+      <label>รหัสผ่านแอดมิน<input id="password" type="password" autocomplete="current-password" required placeholder="กรอกรหัสผ่านแอดมิน"></label>
+      <div class="admin-grid">
+        <label>ประเภทเอกสาร<select id="doc-type" required></select></label>
+        <label>คณะกรรมการ<select id="doc-committee" required></select></label>
+        <label>ครั้งที่ประชุม<select id="doc-number" required></select></label>
+        <label>ปี พ.ศ.<input value="2570" disabled></label>
+      </div>
+      <div class="name-preview"><span>ชื่อรายการที่จะปรากฏบนเว็บ</span><strong id="title-preview"></strong><small id="file-preview"></small><small>ชื่อไฟล์ใช้ - แทน / เนื่องจาก / เป็นตัวคั่นโฟลเดอร์</small></div>
+      <label>ไฟล์ PDF<input id="document-file" type="file" accept=".pdf,application/pdf" required></label>
+      <p class="form-note">รองรับ PDF สูงสุด 100 MB · ระบบอ่านข้อความใน PDF และทำ OCR ให้หน้าที่เป็นภาพก่อนนำเข้าค้นหา</p>
+      <button class="upload-button" type="submit" id="upload-button">อัปโหลดเอกสาร</button>
+      <div id="upload-status" class="upload-status" role="status"></div>
+    </form>
+  </main>
+  <footer>SCiUS NU Meeting · จัดการเอกสารการประชุม</footer>
+  <script src="./admin.bundle.js" type="module"></script>
+</body>
+</html>

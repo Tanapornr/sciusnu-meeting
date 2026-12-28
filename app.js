@@ -40,9 +40,22 @@ async function init() {
     const [response, indexResponse] = await Promise.all([fetch("./documents.json"), fetch("./content-index.json")]);
     if (!response.ok || !indexResponse.ok) throw new Error("โหลดข้อมูลไม่สำเร็จ");
     const [raw, content] = await Promise.all([response.json(), indexResponse.json()]);
+    try {
+      const uploadedResponse = await fetch("/api/uploads", { cache: "no-store" });
+      if (uploadedResponse.ok) {
+        const uploaded = await uploadedResponse.json();
+        for (const item of uploaded.documents || []) {
+          if (item.id && item.title && item.url) {
+            raw.push(item);
+            content.push({ id: item.id, text: item.text || "", status: item.ocrStatus || "no_text" });
+          }
+        }
+      }
+    } catch {}
     contentById = new Map(content.map(item => [item.id, item]));
     documents = raw.map(doc => {
-      const ref = meetingRef(doc.title);
+      const parsed = meetingRef(doc.title);
+      const ref = { year: doc.year || parsed.year, number: doc.number || parsed.number };
       return {...doc, ...ref, searchText: normalize([doc.title, doc.committee, labels[doc.type], ref.year, ref.number, contentById.get(doc.id)?.text].join(" "))};
     });
     const searchable = content.filter(item => item.status === "indexed").length;
