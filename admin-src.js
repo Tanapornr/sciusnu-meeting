@@ -78,6 +78,7 @@ form.addEventListener("submit", async event => {
   button.disabled = true;
   try {
     const text = await readPdf(file);
+    if (!text.trim()) throw new Error("ไม่สามารถอ่านข้อความจากไฟล์นี้ได้ กรุณาตรวจว่า PDF เปิดอ่านได้");
     if (text.length > 1_500_000) throw new Error("ข้อความในไฟล์ยาวเกินขีดจำกัด กรุณาติดต่อผู้ดูแลระบบ");
     const pathname = `docs/${crypto.randomUUID()}/${chosen.fileName}`;
     const renamed = new File([file], chosen.fileName, { type: "application/pdf" });
