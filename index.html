@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123549">
+  <title>SCiUS NU Meeting | ค้นหาข้อมูลการประชุม</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./" aria-label="SCiUS NU Meeting หน้าแรก"><span class="brand-mark">S</span><span><strong>SCiUS NU</strong><small>MEETING</small></span></a>
+      <a class="top-link" href="#sources">แหล่งข้อมูล ↗</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="eyebrow">ศูนย์รวมเอกสารการประชุม</div>
+        <h1>ค้นหาข้อมูลการประชุม<br><span>SCiUS NU</span></h1>
+        <p>ค้นหนังสือเชิญประชุม ระเบียบวาระ และรายงานการประชุมจากคณะกรรมการต่าง ๆ ในที่เดียว</p>
+        <div class="searchbox"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="ค้นชื่อเอกสาร คณะกรรมการ ครั้งที่ หรือปี..." aria-label="ค้นหาเอกสารการประชุม"><kbd>/</kbd></div>
+      </div>
+    </section>
+    <section class="wrap content">
+      <div class="stats" id="stats"></div>
+      <div class="section-title"><div><span class="overline">DOCUMENT LIBRARY</span><h2>เอกสารการประชุม</h2><p>เลือกตัวกรองเพื่อค้นหาเอกสารที่ต้องการ</p></div><span id="result-count" class="result-count"></span></div>
+      <div class="filters">
+        <label>คณะกรรมการ<select id="committee"><option value="">ทุกคณะกรรมการ</option></select></label>
+        <label>ประเภทเอกสาร<select id="type"><option value="">ทุกประเภท</option><option value="invitation">หนังสือเชิญประชุม</option><option value="agenda">ระเบียบวาระการประชุม</option><option value="minutes">รายงานการประชุม</option></select></label>
+        <label>ปี พ.ศ.<select id="year"><option value="">ทุกปี</option></select></label>
+        <label>ครั้งที่<select id="number"><option value="">ทุกครั้ง</option></select></label>
+        <button id="reset" class="reset" type="button">ล้างตัวกรอง</button>
+      </div>
+      <div id="status" class="status" role="status"></div>
+      <div id="results" class="results"></div>
+    </section>
+    <section id="sources" class="wrap sources">
+      <div><span class="overline">DATA SOURCES</span><h2>แหล่งข้อมูล</h2><p>เอกสารเปิดจาก Google Drive ต้นฉบับตามสิทธิ์การเข้าถึงของแต่ละไฟล์</p></div>
+      <div class="source-grid">
+        <a href="https://drive.google.com/drive/folders/1RFMLjnMWz1ZpAQI-c1KCnWS9_5y-fTP0" target="_blank" rel="noopener noreferrer">หนังสือเชิญประชุม <span>↗</span></a>
+        <a href="https://drive.google.com/drive/folders/1uPdsKEZAatFTPoVRUrEBTv5SY5qsuona" target="_blank" rel="noopener noreferrer">ระเบียบวาระการประชุม <span>↗</span></a>
+        <a href="https://drive.google.com/drive/folders/18o3ROj3xkVAF26wt04uvbMB1ORNCaHzM" target="_blank" rel="noopener noreferrer">รายงานการประชุม <span>↗</span></a>
+        <a href="https://docs.google.com/spreadsheets/d/1fg3Q0-gcdvow9_yJzrpFvn_C9jpTH-kKGqFjWvA1j6I/edit" target="_blank" rel="noopener noreferrer">ชีตข้อมูลการประชุม <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer>SCiUS NU Meeting · ระบบค้นหาเอกสารการประชุม</footer>
+  <script src="./app.js" defer></script>
+</body>
+</html>
