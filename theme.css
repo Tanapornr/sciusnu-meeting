@@ -93,6 +93,7 @@ footer { background: var(--nu-charcoal); color: #ececed; }
 .orders-menu[open] summary { color: var(--nu-orange-dark); }
 .orders-dropdown { position: absolute; top: calc(100% + 17px); right: 0; z-index: 20; width: min(390px, calc(100vw - 32px)); padding: 8px; background: #fff; border: 1px solid var(--nu-line); border-radius: 12px; box-shadow: 0 14px 36px rgba(25, 27, 30, .18); }
 .orders-dropdown a { display: block; padding: 12px; border-radius: 8px; color: var(--nu-ink); font-size: 15px; font-weight: 600; line-height: 1.5; }
+.top-nav .orders-dropdown a:first-child { display: block; }
 .orders-dropdown a:hover, .orders-dropdown a:focus-visible { background: var(--nu-orange-soft); color: var(--nu-orange-dark); }
 @media (max-width: 440px) {
   .wrap { padding-left: 16px; padding-right: 16px; }
