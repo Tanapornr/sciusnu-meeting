@@ -35,6 +35,13 @@ body { color: var(--nu-ink); background: var(--nu-canvas); }
 .overline { color: var(--nu-orange-dark); }
 .hero h1 span { color: #ffb36e; }
 .hero p { color: #ecebea; }
+.hero-inner { padding-top: 34px; padding-bottom: 47px; }
+.hero h1 { font-size: clamp(34px, 3.2vw, 48px); line-height: 1.22; margin: 8px 0 10px; }
+.hero p { font-size: 16px; margin-bottom: 18px; }
+.searchbox { height: 58px; }
+.searchbox input { font-size: 17px; }
+.section-title { margin-top: 28px; margin-bottom: 16px; }
+.section-title h2 { font-size: 30px; }
 .content { padding-top: 1px; }
 .searchbox { color: #555a60; box-shadow: 0 16px 38px rgba(29, 31, 34, .18); }
 .searchbox input { color: var(--nu-ink); }
@@ -80,6 +87,18 @@ footer { background: var(--nu-charcoal); color: #ececed; }
 .upload-status { color: #396f48; }
 .admin-setup { background: #fff3e6; border-color: #efc799; color: #784516; }
 @media (max-width: 440px) {
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  .topbar-inner { height: 62px; }
+  .brand { gap: 7px; }
+  .brand strong { font-size: 16px; }
+  .brand small { font-size: 9px; }
   .brand-emblems { width: 77px; height: 40px; }
   .brand-emblems img { width: 191px; height: 40px; }
+  .hero-inner { padding-top: 22px; padding-bottom: 32px; }
+  .hero h1 { font-size: clamp(28px, 8vw, 36px); line-height: 1.23; }
+  .hero p { font-size: 14px; line-height: 1.5; margin-bottom: 14px; }
+  .searchbox { height: 54px; }
+  .searchbox input { font-size: 15px; }
+  .section-title { margin-top: 22px; margin-bottom: 14px; }
+  .section-title h2 { font-size: 26px; }
 }
