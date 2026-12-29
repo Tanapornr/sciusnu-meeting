@@ -20,6 +20,8 @@
 body { color: var(--nu-ink); background: var(--nu-canvas); }
 .topbar { background: #fff; border-bottom: 3px solid var(--nu-orange); }
 .brand-mark { background: var(--nu-orange); color: #292b2e; }
+.brand-emblems { display: block; width: 100px; height: 52px; overflow: hidden; flex: none; }
+.brand-emblems img { display: block; width: 248px; height: 52px; max-width: none; }
 .brand small { color: var(--nu-orange-dark); }
 .top-link { color: var(--nu-orange-dark); }
 .top-link:hover, .card-link:hover, .source-grid a:hover { color: #7d3609; }
@@ -76,3 +78,7 @@ footer { background: var(--nu-charcoal); color: #ececed; }
 .upload-button:hover:not(:disabled) { background: #944009; }
 .upload-status { color: #396f48; }
 .admin-setup { background: #fff3e6; border-color: #efc799; color: #784516; }
+@media (max-width: 440px) {
+  .brand-emblems { width: 77px; height: 40px; }
+  .brand-emblems img { width: 191px; height: 40px; }
+}
