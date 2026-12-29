@@ -56,7 +56,7 @@ async function init() {
     documents = raw.map(doc => {
       const parsed = meetingRef(doc.title);
       const ref = { year: doc.year || parsed.year, number: doc.number || parsed.number };
-      return {...doc, ...ref, searchText: normalize([doc.title, doc.committee, labels[doc.type], ref.year, ref.number, contentById.get(doc.id)?.text].join(" "))};
+      return {...doc, ...ref, searchText: normalize([doc.title, doc.previousTitle, doc.committee, labels[doc.type], ref.year, ref.number, contentById.get(doc.id)?.text].join(" "))};
     });
     const searchable = content.filter(item => item.status === "indexed").length;
     document.getElementById("coverage").textContent = searchable === documents.length
