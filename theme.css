@@ -90,6 +90,7 @@ footer { background: var(--nu-charcoal); color: #ececed; }
   .wrap { padding-left: 16px; padding-right: 16px; }
   .topbar-inner { height: 62px; }
   .brand { gap: 7px; }
+  .top-nav a:first-child { display: inline; }
   .brand strong { font-size: 16px; }
   .brand small { font-size: 9px; }
   .brand-emblems { width: 77px; height: 40px; }
