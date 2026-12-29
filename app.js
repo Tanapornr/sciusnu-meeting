@@ -1,4 +1,4 @@
-const labels = { invitation: "หนังสือเชิญประชุม", agenda: "ระเบียบวาระการประชุม", minutes: "รายงานการประชุม" };
+const labels = { invitation: "หนังสือเชิญประชุม", agenda: "ระเบียบวาระการประชุม", minutes: "รายงานการประชุม", order: "คำสั่งคณะกรรมการ" };
 const els = Object.fromEntries(["query", "committee", "type", "year", "number", "reset", "results", "status"].map(id => [id, document.getElementById(id)]));
 const normalize = value => String(value || "").toLocaleLowerCase("th").normalize("NFKC").replace(/\s+/g, " ").trim();
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -32,13 +32,17 @@ function render() {
   );
   filtered.sort((a,b) => (b.year || 0) - (a.year || 0) || (b.number || 0) - (a.number || 0) || a.committee.localeCompare(b.committee, "th") || a.title.localeCompare(b.title, "th"));
   els.status.textContent = filtered.length ? "" : "ไม่พบเอกสารที่ตรงกับคำค้นหรือตัวกรอง ลองใช้คำอื่นหรือกดล้างตัวกรอง";
-  els.results.innerHTML = filtered.map(doc => `<article class="card"><div class="card-top"><span class="badge ${doc.type}">${labels[doc.type]}</span></div><h3>${escapeHtml(doc.title)}</h3><div class="meta"><span>${escapeHtml(doc.committee)}</span>${doc.number ? `<span>· ครั้งที่ ${doc.number}</span>` : ""}${doc.year ? `<span>· พ.ศ. ${doc.year}</span>` : ""}${contentById.get(doc.id)?.status === "no_text" ? "<span>· ไฟล์สแกน: ค้นเนื้อหาไม่ได้</span>" : ""}</div>${query ? excerpt(contentById.get(doc.id)?.text || "", query) : ""}<a class="card-link" href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด ${escapeHtml(doc.title)} ใน Google Drive">เปิดเอกสารต้นฉบับ ↗</a></article>`).join("");
+  els.results.innerHTML = filtered.map(doc => `<article class="card"><div class="card-top"><span class="badge ${doc.type}">${labels[doc.type]}</span></div><h3>${escapeHtml(doc.title)}</h3><div class="meta"><span>${escapeHtml(doc.committee)}</span>${doc.number ? `<span>· ครั้งที่ ${doc.number}</span>` : ""}${doc.year ? `<span>· พ.ศ. ${doc.year}</span>` : ""}${contentById.get(doc.id)?.status === "no_text" ? "<span>· ไฟล์สแกน: ค้นเนื้อหาไม่ได้</span>" : ""}</div>${query ? excerpt(contentById.get(doc.id)?.text || "", query) : ""}<a class="card-link" href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด ${escapeHtml(doc.title)}">${doc.type === "order" ? "เปิดไฟล์คำสั่ง ↗" : "เปิดเอกสารต้นฉบับ ↗"}</a></article>`).join("");
 }
 async function init() {
   try {
-    const [response, indexResponse] = await Promise.all([fetch("./documents.json"), fetch("./content-index.json")]);
-    if (!response.ok || !indexResponse.ok) throw new Error("โหลดข้อมูลไม่สำเร็จ");
-    const [raw, content] = await Promise.all([response.json(), indexResponse.json()]);
+    const [response, indexResponse, ordersResponse] = await Promise.all([fetch("./documents.json"), fetch("./content-index.json"), fetch("./orders.json")]);
+    if (!response.ok || !indexResponse.ok || !ordersResponse.ok) throw new Error("โหลดข้อมูลไม่สำเร็จ");
+    const [raw, content, orders] = await Promise.all([response.json(), indexResponse.json(), ordersResponse.json()]);
+    for (const item of orders) {
+      raw.push(item);
+      content.push({ id: item.id, text: item.text, status: item.ocrStatus });
+    }
     try {
       const uploadedResponse = await fetch("/api/uploads", { cache: "no-store" });
       if (uploadedResponse.ok) {
