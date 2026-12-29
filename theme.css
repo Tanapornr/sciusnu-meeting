@@ -1,0 +1,78 @@
+/*
+ * SCiUS NU / Naresuan University
+ * 60% light neutral canvas, 30% university gray and white surfaces,
+ * 10% university orange accents.
+ */
+:root {
+  --nu-orange: #f58220;
+  --nu-orange-dark: #a94d10;
+  --nu-orange-soft: #fff0e3;
+  --nu-gray: #a7a9ac;
+  --nu-charcoal: #34373b;
+  --nu-ink: #292c30;
+  --nu-muted: #62666b;
+  --nu-canvas: #f5f5f3;
+  --nu-line: #dedfdf;
+  color: var(--nu-ink);
+  background: var(--nu-canvas);
+}
+
+body { color: var(--nu-ink); background: var(--nu-canvas); }
+.topbar { background: #fff; border-bottom: 3px solid var(--nu-orange); }
+.brand-mark { background: var(--nu-orange); color: #292b2e; }
+.brand small { color: var(--nu-orange-dark); }
+.top-link { color: var(--nu-orange-dark); }
+.top-link:hover, .card-link:hover, .source-grid a:hover { color: #7d3609; }
+
+.hero {
+  background:
+    radial-gradient(circle at 84% 17%, rgba(245, 130, 32, .21), transparent 36%),
+    linear-gradient(120deg, #33363a 0%, #55585c 60%, #6a6c6f 100%);
+}
+.eyebrow { color: #ffd4ae; }
+.overline { color: var(--nu-orange-dark); }
+.hero h1 span { color: #ffb36e; }
+.hero p { color: #ecebea; }
+.searchbox { color: #555a60; box-shadow: 0 16px 38px rgba(29, 31, 34, .18); }
+.searchbox input { color: var(--nu-ink); }
+.searchbox kbd { border-color: var(--nu-line); color: #7e8185; }
+
+.stat, .card, .filters, .source-grid a, .admin-card {
+  background: #fff;
+  border-color: var(--nu-line);
+  box-shadow: 0 5px 20px rgba(45, 47, 49, .06);
+}
+.stat strong { color: var(--nu-orange-dark); }
+.stat span, .meta, .section-title p, .sources p, .admin-heading p,
+.form-note, .result-count, .status { color: var(--nu-muted); }
+.filters label, .admin-card label { color: #3e4145; }
+.filters select, .admin-card input, .admin-card select {
+  border-color: #c9cbcd;
+  color: var(--nu-ink);
+}
+.filters select:focus, .admin-card input:focus, .admin-card select:focus {
+  outline-color: var(--nu-orange);
+}
+.reset { background: var(--nu-orange-soft); color: var(--nu-orange-dark); }
+.reset:hover { background: #ffe0c5; }
+.card:hover, .source-grid a:hover { border-color: var(--nu-orange); }
+.badge { background: var(--nu-orange-soft); color: #843c0b; }
+.badge.agenda { background: #ececed; color: #43464a; }
+.badge.minutes { background: #f5e8dd; color: #70401e; }
+.card-link, .source-grid span { color: var(--nu-orange-dark); }
+:root .snippet { border-left-color: var(--nu-orange); background: #fff8f2; color: #55504b; }
+:root .snippet mark { background: #ffd6a8; color: #2d2b29; }
+.sources { border-top-color: var(--nu-line); }
+footer { background: var(--nu-charcoal); color: #ececed; }
+
+.name-preview {
+  background: #fff7ef;
+  border-color: #f2d4ba;
+}
+.name-preview span, .name-preview small { color: #805c43; }
+.name-preview strong { color: #843c0b; }
+.admin-card input:disabled { background: #f0f0ef; }
+.upload-button { background: #b8520d; color: #fff; }
+.upload-button:hover:not(:disabled) { background: #944009; }
+.upload-status { color: #396f48; }
+.admin-setup { background: #fff3e6; border-color: #efc799; color: #784516; }
