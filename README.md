@@ -7,6 +7,7 @@
 ## ข้อมูล
 
 - `orders.json` เป็นดัชนี OCR ของไฟล์คำสั่งคณะกรรมการ และ `assets/orders/` เก็บ PDF ต้นฉบับที่รวมไฟล์ 1 และ 2 ของคณะเดียวกันแล้ว ครอบคลุมคณะกรรมการทั้ง 4 ประเภท
+- โฟลเดอร์หลักใน Google Drive คือ `sciusnu-meeting`: https://drive.google.com/drive/folders/1PYZrFklL7iXZzcEj47HF7lW40qn2DcNJ ภายในแยกโฟลเดอร์คำสั่ง `05_Committee_Orders_คำสั่งคณะกรรมการ` จากโฟลเดอร์เอกสารการประชุม: https://drive.google.com/drive/folders/1TB7VvgcX_S5EqjwpFituicy6aN87hQMA
 
 - `documents.json` เป็นดัชนีเอกสารจากโฟลเดอร์ Google Drive ที่ระบุไว้ ณ วันที่ 28 ธันวาคม 2569
 - เอกสารเดิมใน Google Drive ใช้รูปแบบชื่อเดียวกัน: `<ประเภทเอกสาร><คณะกรรมการ> <ครั้ง>-<ปี พ.ศ.>.pdf` ส่วนชื่อรายการบนเว็บแสดง `<ครั้ง>/<ปี พ.ศ.>`

@@ -16,7 +16,15 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="./" aria-label="SCiUS NU Meeting หน้าแรก"><span class="brand-emblems"><img src="./assets/logo-banner-scius.png" alt="ตราโครงการ วมว. และมหาวิทยาลัยนเรศวร" width="248" height="52"></span><span><strong>SCiUS NU</strong><small>MEETING</small></span></a>
-      <nav class="top-nav"><a class="top-link" href="#orders">ไฟล์คำสั่ง</a><a class="top-link" href="./admin.html">หน้าแอดมิน ↗</a></nav>
+      <nav class="top-nav" aria-label="เมนูหลัก">
+        <details class="orders-menu"><summary class="top-link">ไฟล์คำสั่ง ▾</summary><div class="orders-dropdown">
+          <a href="./assets/orders/operations.pdf" target="_blank" rel="noopener noreferrer">คำสั่งคณะกรรมการดำเนินงาน โครงการ วมว.</a>
+          <a href="./assets/orders/management.pdf" target="_blank" rel="noopener noreferrer">คำสั่งคณะกรรมการบริหาร โครงการ วมว.</a>
+          <a href="./assets/orders/academic.pdf" target="_blank" rel="noopener noreferrer">คำสั่งคณะอนุกรรมการวิชาการ</a>
+          <a href="./assets/orders/steering.pdf" target="_blank" rel="noopener noreferrer">คำสั่งคณะกรรมการอำนวยการ โครงการ วมว.</a>
+        </div></details>
+        <a class="top-link" href="./admin.html">หน้าแอดมิน ↗</a>
+      </nav>
     </div>
   </header>
   <main>
@@ -39,15 +47,6 @@
       </div>
       <div id="status" class="status" role="status"></div>
       <div id="results" class="results"></div>
-    </section>
-    <section id="orders" class="wrap orders-section">
-      <div class="section-title"><div><span class="overline">COMMITTEE ORDERS</span><h2>ไฟล์คำสั่งคณะกรรมการ</h2></div></div>
-      <div class="order-grid">
-        <a class="order-item" href="./assets/orders/operations.pdf" target="_blank" rel="noopener noreferrer">คำสั่งคณะกรรมการดำเนินงาน โครงการ วมว. <span>เปิดไฟล์ ↗</span></a>
-        <a class="order-item" href="./assets/orders/management.pdf" target="_blank" rel="noopener noreferrer">คำสั่งคณะกรรมการบริหาร โครงการ วมว. <span>เปิดไฟล์ ↗</span></a>
-        <a class="order-item" href="./assets/orders/academic.pdf" target="_blank" rel="noopener noreferrer">คำสั่งคณะอนุกรรมการวิชาการ <span>เปิดไฟล์ ↗</span></a>
-        <a class="order-item" href="./assets/orders/steering.pdf" target="_blank" rel="noopener noreferrer">คำสั่งคณะกรรมการอำนวยการ โครงการ วมว. <span>เปิดไฟล์ ↗</span></a>
-      </div>
     </section>
   </main>
   <footer>SCiUS NU Meeting · ระบบค้นหาเอกสารการประชุม</footer>

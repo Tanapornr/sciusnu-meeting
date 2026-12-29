@@ -87,25 +87,21 @@ footer { background: var(--nu-charcoal); color: #ececed; }
 .upload-button:hover:not(:disabled) { background: #944009; }
 .upload-status { color: #396f48; }
 .admin-setup { background: #fff3e6; border-color: #efc799; color: #784516; }
-.orders-section { padding-bottom: 70px; border-top: 1px solid var(--nu-line); }
-.orders-section .section-title { margin-top: 30px; }
-.order-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.order-item { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 22px; background: #fff; border: 1px solid var(--nu-line); border-radius: 12px; font-size: 17px; font-weight: 700; }
-.order-item:hover { border-color: var(--nu-orange); }
-.order-item span { color: var(--nu-orange-dark); white-space: nowrap; font-size: 15px; }
-.order-item.unavailable { color: var(--nu-muted); }
-.order-item.unavailable span { color: var(--nu-muted); }
-@media (max-width: 700px) {
-  .order-grid { grid-template-columns: 1fr; }
-  .order-item { padding: 18px; font-size: 15px; }
-}
+.orders-menu { position: relative; }
+.orders-menu summary { cursor: pointer; list-style: none; }
+.orders-menu summary::-webkit-details-marker { display: none; }
+.orders-menu[open] summary { color: var(--nu-orange-dark); }
+.orders-dropdown { position: absolute; top: calc(100% + 17px); right: 0; z-index: 20; width: min(390px, calc(100vw - 32px)); padding: 8px; background: #fff; border: 1px solid var(--nu-line); border-radius: 12px; box-shadow: 0 14px 36px rgba(25, 27, 30, .18); }
+.orders-dropdown a { display: block; padding: 12px; border-radius: 8px; color: var(--nu-ink); font-size: 15px; font-weight: 600; line-height: 1.5; }
+.orders-dropdown a:hover, .orders-dropdown a:focus-visible { background: var(--nu-orange-soft); color: var(--nu-orange-dark); }
 @media (max-width: 440px) {
   .wrap { padding-left: 16px; padding-right: 16px; }
   .topbar-inner { height: 62px; }
   .brand { gap: 7px; }
-  .top-nav a:first-child { display: inline; }
   .top-nav { gap: 8px; }
   .top-link { font-size: 11px; }
+  .orders-dropdown { top: calc(100% + 12px); right: -96px; }
+  .orders-dropdown a { font-size: 14px; }
   .brand strong { font-size: 16px; }
   .brand small { font-size: 9px; }
   .brand-emblems { width: 77px; height: 40px; }
