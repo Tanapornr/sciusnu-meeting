@@ -90,6 +90,7 @@ async function readPdf(file) {
       const layer = await page.getTextContent();
       let text = layer.items.map(item => item.str + (item.hasEOL ? "\n" : "")).join("");
       if (text.replace(/\s/g, "").length < 30) {
+        report(`กำลังแปลงหน้าสแกนด้วย OCR หน้า ${i}/${pdf.numPages}`);
         if (!worker) worker = await createWorker("tha+eng");
         const viewport = page.getViewport({ scale: 1.6 });
         const canvas = document.createElement("canvas");

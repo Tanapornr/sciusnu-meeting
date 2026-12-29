@@ -1,5 +1,5 @@
 const labels = { invitation: "หนังสือเชิญประชุม", agenda: "ระเบียบวาระการประชุม", minutes: "รายงานการประชุม" };
-const els = Object.fromEntries(["query", "committee", "type", "year", "number", "reset", "results", "status", "stats", "result-count"].map(id => [id, document.getElementById(id)]));
+const els = Object.fromEntries(["query", "committee", "type", "year", "number", "reset", "results", "status"].map(id => [id, document.getElementById(id)]));
 const normalize = value => String(value || "").toLocaleLowerCase("th").normalize("NFKC").replace(/\s+/g, " ").trim();
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 // Derive a meeting number and two-digit Buddhist year only when the filename contains
@@ -31,7 +31,6 @@ function render() {
     (!els.number.value || String(doc.number) === els.number.value)
   );
   filtered.sort((a,b) => (b.year || 0) - (a.year || 0) || (b.number || 0) - (a.number || 0) || a.committee.localeCompare(b.committee, "th") || a.title.localeCompare(b.title, "th"));
-  els["result-count"].textContent = `พบ ${filtered.length} เอกสาร`;
   els.status.textContent = filtered.length ? "" : "ไม่พบเอกสารที่ตรงกับคำค้นหรือตัวกรอง ลองใช้คำอื่นหรือกดล้างตัวกรอง";
   els.results.innerHTML = filtered.map(doc => `<article class="card"><div class="card-top"><span class="badge ${doc.type}">${labels[doc.type]}</span></div><h3>${escapeHtml(doc.title)}</h3><div class="meta"><span>${escapeHtml(doc.committee)}</span>${doc.number ? `<span>· ครั้งที่ ${doc.number}</span>` : ""}${doc.year ? `<span>· พ.ศ. ${doc.year}</span>` : ""}${contentById.get(doc.id)?.status === "no_text" ? "<span>· ไฟล์สแกน: ค้นเนื้อหาไม่ได้</span>" : ""}</div>${query ? excerpt(contentById.get(doc.id)?.text || "", query) : ""}<a class="card-link" href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด ${escapeHtml(doc.title)} ใน Google Drive">เปิดเอกสารต้นฉบับ ↗</a></article>`).join("");
 }
@@ -58,15 +57,9 @@ async function init() {
       const ref = { year: doc.year || parsed.year, number: doc.number || parsed.number };
       return {...doc, ...ref, searchText: normalize([doc.title, doc.previousTitle, doc.committee, labels[doc.type], ref.year, ref.number, contentById.get(doc.id)?.text].join(" "))};
     });
-    const searchable = content.filter(item => item.status === "indexed").length;
-    document.getElementById("coverage").textContent = searchable === documents.length
-      ? `ค้นข้อความภายในได้ครบ ${documents.length} ไฟล์ รวม PDF สแกนที่แปลงด้วย OCR`
-      : `ค้นข้อความภายในได้ ${searchable} จาก ${documents.length} ไฟล์ · ไฟล์ที่เหลือต้องผ่าน OCR ก่อน`;
     for (const committee of [...new Set(documents.map(doc => doc.committee))].sort((a,b) => a.localeCompare(b,"th"))) els.committee.add(new Option(committee, committee));
     for (const year of [...new Set(documents.map(doc => doc.year).filter(Boolean))].sort((a,b) => b-a)) els.year.add(new Option(`พ.ศ. ${year}`, String(year)));
     for (const number of [...new Set(documents.map(doc => doc.number).filter(Boolean))].sort((a,b) => a-b)) els.number.add(new Option(`ครั้งที่ ${number}`, String(number)));
-    const counts = [ ["เอกสารทั้งหมด", documents.length], ["หนังสือเชิญประชุม", documents.filter(d => d.type === "invitation").length], ["ระเบียบวาระ", documents.filter(d => d.type === "agenda").length], ["รายงานการประชุม", documents.filter(d => d.type === "minutes").length] ];
-    els.stats.innerHTML = counts.map(([label,count]) => `<div class="stat"><strong>${count}</strong><span>${label}</span></div>`).join("");
     render();
   } catch (error) {
     els.status.textContent = "ไม่สามารถโหลดรายการเอกสารได้ กรุณาลองใหม่ภายหลัง";

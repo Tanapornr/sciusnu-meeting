@@ -35,6 +35,7 @@ body { color: var(--nu-ink); background: var(--nu-canvas); }
 .overline { color: var(--nu-orange-dark); }
 .hero h1 span { color: #ffb36e; }
 .hero p { color: #ecebea; }
+.content { padding-top: 1px; }
 .searchbox { color: #555a60; box-shadow: 0 16px 38px rgba(29, 31, 34, .18); }
 .searchbox input { color: var(--nu-ink); }
 .searchbox kbd { border-color: var(--nu-line); color: #7e8185; }
