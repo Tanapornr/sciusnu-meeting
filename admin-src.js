@@ -1,7 +1,7 @@
 import { upload } from "@vercel/blob/client";
 import { createWorker } from "tesseract.js";
 import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
-import { availableNumbers, committees, selection, slotKey, types, usedSlot, year } from "./lib/catalog.mjs";
+import { availableSlots, committees, selection, slotKey, types, usedSlot } from "./lib/catalog.mjs";
 
 pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 const $ = id => document.getElementById(id);
@@ -22,7 +22,7 @@ function updateButton() {
   button.disabled = busy || !inventoryReady || !storageReady || number.options.length === 0 || !number.value;
 }
 function updateSelection() {
-  const previous = Number(number.value);
+  const previous = number.value;
   number.replaceChildren();
   if (!inventoryReady) {
     number.add(new Option("กำลังตรวจรายการที่ใช้แล้ว...", ""));
@@ -32,8 +32,8 @@ function updateSelection() {
     updateButton();
     return;
   }
-  for (const n of availableNumbers(type.value, committee.value, documents)) {
-    number.add(new Option(`${n}/${year}`, String(n)));
+  for (const slot of availableSlots(type.value, committee.value, documents)) {
+    number.add(new Option(`${slot.number}/${slot.year}`, `${slot.number}/${slot.year}`));
   }
   if (number.options.length === 0) {
     number.disabled = true;
@@ -43,9 +43,11 @@ function updateSelection() {
     return;
   }
   number.disabled = busy;
-  number.value = [...number.options].some(option => Number(option.value) === previous)
-    ? String(previous) : number.options[0].value;
-  const chosen = selection(type.value, committee.value, Number(number.value));
+  number.value = [...number.options].some(option => option.value === previous)
+    ? previous : number.options[0].value;
+  const [selectedNumber, selectedYear] = number.value.split("/").map(Number);
+  const chosen = selection(type.value, committee.value, selectedNumber, selectedYear);
+  $("doc-year").value = chosen.year;
   $("title-preview").textContent = chosen.title;
   $("file-preview").textContent = `ชื่อไฟล์: ${chosen.fileName}`;
   updateButton();
@@ -118,8 +120,8 @@ form.addEventListener("submit", async event => {
   const password = $("password").value;
   const selectedType = type.value;
   const selectedCommittee = committee.value;
-  const selectedNumber = Number(number.value);
-  const chosen = selection(selectedType, selectedCommittee, selectedNumber);
+  const [selectedNumber, selectedYear] = number.value.split("/").map(Number);
+  const chosen = selection(selectedType, selectedCommittee, selectedNumber, selectedYear);
   if (!file || !chosen || !password) return report("กรุณากรอกข้อมูลให้ครบ", true);
   if (!/\.pdf$/i.test(file.name) || file.size > 100 * 1024 * 1024) return report("เลือกไฟล์ PDF ขนาดไม่เกิน 100 MB", true);
   busy = true;
@@ -127,7 +129,7 @@ form.addEventListener("submit", async event => {
   updateButton();
   try {
     await loadUsed();
-    if (documents.some(doc => usedSlot(doc) === slotKey(selectedType, selectedCommittee, selectedNumber))) {
+    if (documents.some(doc => usedSlot(doc) === slotKey(selectedType, selectedCommittee, selectedNumber, selectedYear))) {
       throw new Error("รายการนี้มีไฟล์อยู่แล้ว กรุณาเลือกครั้งที่อื่น");
     }
     const text = await readPdf(file);
@@ -140,14 +142,14 @@ form.addEventListener("submit", async event => {
       access: "public",
       handleUploadUrl: "/api/upload",
       multipart: true,
-      clientPayload: JSON.stringify({ password, type: selectedType, committee: selectedCommittee, number: selectedNumber }),
+      clientPayload: JSON.stringify({ password, type: selectedType, committee: selectedCommittee, number: selectedNumber, year: selectedYear }),
       onUploadProgress: progress => report(`กำลังอัปโหลด ${Math.round(progress.percentage)}%`),
     });
     report("กำลังบันทึกข้อมูลเพื่อให้ค้นหาได้...");
     const response = await fetch("/api/uploads", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${password}` },
-      body: JSON.stringify({ url: blob.url, text, type: selectedType, committee: selectedCommittee, number: selectedNumber }),
+      body: JSON.stringify({ url: blob.url, text, type: selectedType, committee: selectedCommittee, number: selectedNumber, year: selectedYear }),
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "บันทึกเอกสารไม่สำเร็จ");

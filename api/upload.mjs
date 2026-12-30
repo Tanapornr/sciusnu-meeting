@@ -12,7 +12,7 @@ export async function POST(request) {
       onBeforeGenerateToken: async (pathname, clientPayload) => {
         const payload = JSON.parse(clientPayload || "{}");
         if (!isAdmin(payload.password)) throw new Error("รหัสผ่านแอดมินไม่ถูกต้อง");
-        const chosen = selection(payload.type, payload.committee, Number(payload.number));
+        const chosen = selection(payload.type, payload.committee, Number(payload.number), Number(payload.year));
         if (!chosen || !/^docs\/[a-f0-9-]{36}\//.test(pathname) || !pathname.endsWith(`/${chosen.fileName}`)) {
           throw new Error("ชื่อไฟล์หรือตัวเลือกไม่ถูกต้อง");
         }
@@ -20,7 +20,7 @@ export async function POST(request) {
           allowedContentTypes: ["application/pdf"],
           maximumSizeInBytes: 100 * 1024 * 1024,
           addRandomSuffix: false,
-          tokenPayload: JSON.stringify({ type: payload.type, committee: payload.committee, number: payload.number }),
+          tokenPayload: JSON.stringify({ type: payload.type, committee: payload.committee, number: payload.number, year: payload.year }),
         };
       },
       onUploadCompleted: async () => {},

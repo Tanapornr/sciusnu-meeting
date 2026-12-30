@@ -33,10 +33,10 @@ export async function POST(request) {
   if (!isAdmin(request.headers.get("authorization")?.replace(/^Bearer\s+/i, ""))) return Response.json({ error: "รหัสผ่านแอดมินไม่ถูกต้อง" }, { status: 401 });
   try {
     const input = await request.json();
-    const chosen = selection(input.type, input.committee, Number(input.number));
+    const chosen = selection(input.type, input.committee, Number(input.number), Number(input.year));
     if (!chosen || typeof input.url !== "string" || typeof input.text !== "string" || !input.text.trim() || input.text.length > 1_500_000) throw new Error("ข้อมูลเอกสารไม่ถูกต้อง");
     const documents = await loadDocuments();
-    if (documents.some(doc => usedSlot(doc) === slotKey(input.type, input.committee, Number(input.number)))) {
+    if (documents.some(doc => usedSlot(doc) === slotKey(input.type, input.committee, Number(input.number), chosen.year))) {
       return Response.json({ error: "รายการนี้มีไฟล์อยู่แล้ว กรุณาเลือกครั้งที่อื่น" }, { status: 409 });
     }
     const stored = await head(input.url);
