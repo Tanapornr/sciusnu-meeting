@@ -82,10 +82,12 @@ function report(message, isError = false) {
 }
 async function readPdf(file) {
   const source = new Uint8Array(await file.arrayBuffer());
-  const pdf = await pdfjs.getDocument({ data: source }).promise;
+  const loadingTask = pdfjs.getDocument({ data: source });
+  let pdf;
   let worker;
   const pages = [];
   try {
+    pdf = await loadingTask.promise;
     for (let i = 1; i <= pdf.numPages; i++) {
       report(`กำลังอ่านข้อความหน้า ${i}/${pdf.numPages}`);
       const page = await pdf.getPage(i);
@@ -108,7 +110,7 @@ async function readPdf(file) {
     }
   } finally {
     if (worker) await worker.terminate();
-    await pdf.destroy();
+    await loadingTask.destroy();
   }
   return pages.join("\n\n");
 }
