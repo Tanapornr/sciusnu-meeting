@@ -158,6 +158,9 @@ form.addEventListener("submit", async event => {
     report("อัปโหลดสำเร็จ เอกสารปรากฏในหน้าค้นหาแล้ว");
     $("document-file").value = "";
     documents.push(result.document);
+    $("success-document").textContent = result.document.title;
+    $("success-link").href = result.document.url;
+    $("upload-success").showModal();
   } catch (error) {
     report(error.message || "อัปโหลดไม่สำเร็จ", true);
   } finally {

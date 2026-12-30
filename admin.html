@@ -32,6 +32,16 @@
       <div id="upload-status" class="upload-status" role="status"></div>
     </form>
   </main>
+  <dialog id="upload-success" class="success-dialog" aria-labelledby="success-title">
+    <div class="success-icon" aria-hidden="true">✓</div>
+    <h2 id="success-title">อัปโหลดเอกสารสำเร็จ</h2>
+    <p>บันทึกเอกสารและข้อความที่ค้นหาได้แล้ว</p>
+    <strong id="success-document"></strong>
+    <div class="success-actions">
+      <a id="success-link" href="#" target="_blank" rel="noopener noreferrer">เปิดไฟล์ ↗</a>
+      <form method="dialog"><button type="submit">ปิด</button></form>
+    </div>
+  </dialog>
   <footer>SCiUS NU Meeting · จัดการเอกสารการประชุม</footer>
   <script src="./admin.bundle.js" type="module"></script>
 </body>
