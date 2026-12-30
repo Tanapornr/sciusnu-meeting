@@ -19,7 +19,7 @@
   },
   {
     "id": "order-academic",
-    "title": "คำสั่งคณะอนุกรรมการวิชาการ",
+    "title": "คำสั่งคณะอนุกรรมการวิชาการ โครงการ วมว.",
     "type": "order",
     "committee": "คณะอนุกรรมการวิชาการโครงการ วมว.",
     "url": "./assets/orders/academic.pdf",
